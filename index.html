@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lucky Day - 당신의 이름과 생년월일로 확인하는 신비로운 오늘의 운세. 행운의 숫자, 색상, 아이템까지 모두 만나보세요.">
+    <meta property="og:title" content="Lucky Day - 오늘의 운세">
+    <meta property="og:description" content="이름과 생년월일로 당신의 오늘의 운세를 확인하세요!">
+    <meta property="og:type" content="website">
+    <title>Lucky Day – 오늘의 운세</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Celestial Background Elements -->
+    <div class="stars-container" aria-hidden="true">
+        <div class="star star-1"></div>
+        <div class="star star-2"></div>
+        <div class="star star-3"></div>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <!-- APP TITLE / HEADER -->
+        <header class="app-header">
+            <h1 class="mystical-title">LUCKY DAY</h1>
+            <p class="subtitle">오늘의 운세</p>
+        </header>
+
+        <!-- CARD SHELL -->
+        <div class="card-shell">
+            
+            <!-- STEP 1: INPUT FORM -->
+            <section id="input-view" class="view-panel show-block active">
+                <div class="card-header">
+                    <h2>운명 파악하기</h2>
+                    <p>당신의 정보를 입력하여 오늘의 별자리를 확인하세요.</p>
+                </div>
+                
+                <form id="fortune-form" novalidate>
+                    <!-- Name Input -->
+                    <div class="input-group">
+                        <label for="user-name">이름 (Name)</label>
+                        <input type="text" id="user-name" placeholder="이름을 입력해주세요 (1-10자)" required minlength="1" maxlength="10" autocomplete="off">
+                        <span class="error-msg" id="name-error">이름은 1~10자의 한글 또는 영문이어야 합니다.</span>
+                    </div>
+
+                    <!-- Birthdate Input -->
+                    <div class="input-group">
+                        <label for="user-birthdate">생년월일 (Birthdate)</label>
+                        <input type="date" id="user-birthdate" required>
+                        <span class="error-msg" id="birthdate-error">올바른 생년월일을 선택해주세요.</span>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="mystical-btn">
+                        <span>운세 확인하기</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- STEP 2: LOADING VIEW -->
+            <section id="loading-view" class="view-panel">
+                <div class="loading-wrapper">
+                    <!-- Constellation Animation -->
+                    <div class="constellation-loader">
+                        <div class="loader-ring ring-outer"></div>
+                        <div class="loader-ring ring-middle"></div>
+                        <div class="loader-ring ring-inner"></div>
+                        <div class="crystal-ball"></div>
+                    </div>
+                    
+                    <div class="loading-status">
+                        <p id="loading-text" class="glowing-text">별자리를 정렬하는 중...</p>
+                        <p class="sub-loading-text">우주의 흐름에서 당신의 운명을 읽어내는 중입니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: RESULT VIEW -->
+            <section id="result-view" class="view-panel">
+                <!-- Inner Shareable Result Card -->
+                <div id="shareable-card" class="result-card">
+                    <!-- Mystic Border Deco -->
+                    <div class="card-deco deco-top-left"></div>
+                    <div class="card-deco deco-top-right"></div>
+                    <div class="card-deco deco-bottom-left"></div>
+                    <div class="card-deco deco-bottom-right"></div>
+
+                    <!-- Header -->
+                    <div class="result-header">
+                        <span class="card-tag">TODAY'S ORACLE</span>
+                        <h2 id="result-user-info" class="user-info-text">홍길동 님의 운세</h2>
+                        <p id="result-date" class="date-text">2026년 06월 21일</p>
+                    </div>
+
+                    <!-- Oracle Message Card -->
+                    <div class="oracle-message-box">
+                        <span class="quote-mark">“</span>
+                        <p id="result-message" class="message-text">오늘은 새로운 기회가 찾아올 수 있는 특별한 날입니다.</p>
+                        <span class="quote-mark text-right">”</span>
+                    </div>
+
+                    <!-- Fortune Star Ratings -->
+                    <div class="ratings-container">
+                        <!-- Overall Fortune -->
+                        <div class="rating-row primary-rating">
+                            <span class="rating-label">종합운</span>
+                            <div class="rating-stars" id="overall-stars">
+                                <!-- Star items generated dynamically -->
+                            </div>
+                        </div>
+                        
+                        <hr class="divider">
+
+                        <!-- Category Fortunes Grid -->
+                        <div class="category-grid">
+                            <div class="rating-row">
+                                <span class="rating-label">연애운</span>
+                                <div class="rating-stars" id="love-stars"></div>
+                            </div>
+                            <div class="rating-row">
+                                <span class="rating-label">금전운</span>
+                                <div class="rating-stars" id="money-stars"></div>
+                            </div>
+                            <div class="rating-row">
+                                <span class="rating-label">학업 / 직장운</span>
+                                <div class="rating-stars" id="study-stars"></div>
+                            </div>
+                            <div class="rating-row">
+                                <span class="rating-label">건강운</span>
+                                <div class="rating-stars" id="health-stars"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lucky Elements Grid -->
+                    <div class="lucky-grid">
+                        <!-- Number -->
+                        <div class="lucky-card">
+                            <div class="lucky-icon-wrapper">
+                                <svg class="lucky-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 6v12M9 9h6" />
+                                </svg>
+                            </div>
+                            <span class="lucky-title">행운의 숫자</span>
+                            <span id="lucky-number" class="lucky-value">7</span>
+                        </div>
+
+                        <!-- Color -->
+                        <div class="lucky-card">
+                            <div class="lucky-icon-wrapper">
+                                <svg class="lucky-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                                    <path d="M12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18" />
+                                </svg>
+                            </div>
+                            <span class="lucky-title">행운의 색상</span>
+                            <div class="color-badge-container">
+                                <span id="lucky-color-preview" class="color-preview"></span>
+                                <span id="lucky-color-text" class="lucky-value">Sky Blue</span>
+                            </div>
+                        </div>
+
+                        <!-- Item -->
+                        <div class="lucky-card">
+                            <div class="lucky-icon-wrapper">
+                                <svg class="lucky-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                </svg>
+                            </div>
+                            <span class="lucky-title">행운의 아이템</span>
+                            <span id="lucky-item" class="lucky-value">이어폰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="result-actions">
+                    <button id="share-btn" class="mystical-btn outline">
+                        <span>이미지 저장 / 공유하기</span>
+                    </button>
+                    <button id="reset-btn" class="mystical-btn">
+                        <span>다시 운세 보기</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-info">
+        <p>&copy; 2026 Lucky Day. All rights reserved. 재미로 보는 오늘의 운세입니다.</p>
+    </footer>
+
+    <!-- Script JS -->
+    <script src="script.js"></script>
+</body>
+</html>
